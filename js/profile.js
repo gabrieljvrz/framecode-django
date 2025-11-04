@@ -249,7 +249,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   async function loadFavorites() {
       const url = isMyProfile 
-          ? `${API_BASE_URL}/favorites` 
+          ? `${API_BASE_URL}/favorites/` 
           : `${API_BASE_URL}/favorites/user/${userIdToFetch}`;
       
       const options = isMyProfile ? { headers: { 'x-auth-token': token } } : {};
@@ -373,34 +373,6 @@ document.addEventListener('DOMContentLoaded', () => {
             alert(`Erro ao atualizar a foto: ${error.message}`);
         }
     });
-    
-    myReviewsList.addEventListener('click', (e) => {
-      const deleteButton = e.target.closest('.delete-review-btn');
-      if (deleteButton) {
-          const { reviewId } = deleteButton.dataset;
-          deleteReview(reviewId);
-      }
-    });
-
-    async function deleteReview(reviewId, isAdminDelete) {
-      const confirmationText = isAdminDelete ? "ADMIN: Tem certeza que deseja excluir esta avaliação?" : "Tem certeza que deseja excluir sua avaliação?";
-      if (!confirm(confirmationText)) return;
-
-      const url = isAdminDelete ? `${API_BASE_URL}/reviews/${reviewId}` : `${API_BASE_URL}/reviews/me/${reviewId}`;
-
-      try {
-        const response = await fetch(url, {
-          method: 'DELETE',
-          headers: { 'x-auth-token': token }
-        });
-        const data = await response.json();
-        if (!response.ok) throw new Error(data.message);
-        alert('Avaliação excluída!');
-        loadUserReviews(); 
-      } catch (error) {
-        alert(`Erro: ${error.message}`);
-      }
-    }
 
     editProfileBtn.addEventListener("click", () => {
         editModeForm.classList.remove('hidden');
@@ -486,6 +458,43 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (loggedInUser && myProfileIcon) {
         myProfileIcon.style.display = 'block';
+    }
+  }
+
+  myReviewsList.addEventListener('click', (e) => {
+    const deleteButton = e.target.closest('.delete-review-btn');
+    if (deleteButton) {
+        const { reviewId } = deleteButton.dataset;
+        
+        // 1. ADICIONAMOS ESTA LINHA:
+        // Verifica se o botão clicado é um botão de admin
+        const isAdminDelete = deleteButton.classList.contains('admin-delete');
+        
+        // 2. CORRIGIMOS ESTA LINHA:
+        // Passamos a variável 'isAdminDelete' para a função
+        deleteReview(reviewId, isAdminDelete);
+    }
+  });
+
+  async function deleteReview(reviewId, isAdminDelete) {
+    const confirmationText = isAdminDelete ? "ADMIN: Tem certeza que deseja excluir esta avaliação?" : "Tem certeza que deseja excluir sua avaliação?";
+    if (!confirm(confirmationText)) return;
+
+    const url = isAdminDelete 
+            ? `${API_BASE_URL}/reviews/admin/${reviewId}` 
+            : `${API_BASE_URL}/reviews/me/${reviewId}`;
+            
+    try {
+      const response = await fetch(url, {
+        method: 'DELETE',
+        headers: { 'x-auth-token': token }
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.message);
+      alert('Avaliação excluída!');
+      loadUserReviews(); 
+    } catch (error) {
+      alert(`Erro: ${error.message}`);
     }
   }
 

@@ -134,7 +134,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const reviewId = e.target.dataset.id;
             if (confirm(`ADMIN: Tem certeza que deseja excluir a avaliação #${reviewId}?`)) {
                 try {
-                    const response = await fetch(`${API_BASE_URL}/reviews/${reviewId}`, {
+                    const response = await fetch(`${API_BASE_URL}/reviews/admin/${reviewId}`, {
                         method: 'DELETE',
                         headers: headers
                     });

@@ -42,6 +42,14 @@ def login(request):
         return Response({'message': 'Credenciais inválidas.'}, status=status.HTTP_401_UNAUTHORIZED)
     
     refresh = RefreshToken.for_user(user)
+
+    refresh['user'] = {
+        'id': user.id,
+        'name': user.name,
+        'email': user.email,
+        'role': user.role,
+        'avatar_url': user.avatar_url
+    }
     
     # Ajusta a duração do token baseado no rememberMe
     if remember_me:
@@ -55,22 +63,33 @@ def login(request):
 
 # ============= USER VIEWS =============
 
-@api_view(['GET'])
+# CÓDIGO ATUALIZADO PARA: backend/api/views.py
+
+@api_view(['GET', 'PUT']) # 1. Adicionado 'PUT'
 @permission_classes([IsAuthenticated])
 def get_my_profile(request):
-    serializer = UserSerializer(request.user)
-    return Response(serializer.data)
 
+    # 2. Lógica para GET (o que já existia)
+    if request.method == 'GET':
+        serializer = UserSerializer(request.user)
+        return Response(serializer.data)
 
-@api_view(['PUT'])
-@permission_classes([IsAuthenticated])
-def update_my_profile(request):
-    serializer = UserUpdateSerializer(request.user, data=request.data, partial=True)
-    if serializer.is_valid():
-        serializer.save()
-        return Response({'message': 'Perfil atualizado com sucesso!'})
-    return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+    # 3. Lógica para PUT (copiada da view 'update_my_profile')
+    elif request.method == 'PUT':
+        serializer = UserUpdateSerializer(request.user, data=request.data, partial=True)
+        if serializer.is_valid():
+            serializer.save()
+            return Response({'message': 'Perfil atualizado com sucesso!'})
 
+        # Formata a mensagem de erro (melhoria opcional, mas boa)
+        try:
+            first_error_field = next(iter(serializer.errors))
+            first_error_message = serializer.errors[first_error_field][0]
+            message = f"{first_error_field}: {first_error_message}"
+        except (StopIteration, TypeError):
+            message = "Os dados enviados são inválidos."
+
+        return Response({'message': message}, status=status.HTTP_400_BAD_REQUEST)
 
 @api_view(['GET'])
 def get_user_by_id(request, user_id):
@@ -166,7 +185,7 @@ def get_reviews_by_movie(request, movie_id):
 @permission_classes([IsAuthenticated])
 def create_review(request):
     # Verifica se já existe review
-    existing = Review.objects.filter(user=request.user, movie_id=request.data.get('movieId')).first()
+    existing = Review.objects.filter(user=request.user, movie_id=request.data.get('movie_id')).first()
     if existing:
         return Response({'message': 'Você já avaliou este filme.'}, status=status.HTTP_409_CONFLICT)
     
@@ -175,7 +194,16 @@ def create_review(request):
         serializer.save(user=request.user)
         return Response({'message': 'Avaliação criada com sucesso!', 'reviewId': serializer.instance.id}, 
                        status=status.HTTP_201_CREATED)
-    return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+    try:
+        # Pega a primeira mensagem de erro do primeiro campo que falhou
+        first_error_field = next(iter(serializer.errors))
+        first_error_message = serializer.errors[first_error_field][0]
+        # Ex: "rating: A nota deve estar entre 0.5 e 5"
+        message = f"{first_error_field}: {first_error_message}"
+    except (StopIteration, TypeError):
+        message = "Os dados enviados são inválidos."
+    
+    return Response({'message': message}, status=status.HTTP_400_BAD_REQUEST)
 
 
 @api_view(['GET'])
@@ -199,37 +227,36 @@ def get_my_reviews(request):
     })
 
 
-@api_view(['PUT'])
+# CÓDIGO ATUALIZADO PARA: backend/api/views.py
+
+@api_view(['PUT', 'DELETE']) # 1. Adicionado 'DELETE'
 @permission_classes([IsAuthenticated])
 def update_my_review(request, review_id):
     try:
         review = Review.objects.get(id=review_id, user=request.user)
     except Review.DoesNotExist:
         return Response({'message': 'Avaliação não encontrada.'}, status=status.HTTP_404_NOT_FOUND)
-    
-    rating = request.data.get('rating')
-    comment = request.data.get('comment')
-    
-    if not rating or not comment:
-        return Response({'message': 'Nota e comentário são obrigatórios.'}, status=status.HTTP_400_BAD_REQUEST)
-    
-    review.rating = rating
-    review.comment = comment
-    review.save()
-    
-    return Response({'message': 'Avaliação atualizada com sucesso!'})
 
+    # 2. Lógica para PUT (o que já existia)
+    if request.method == 'PUT':
+        rating = request.data.get('rating')
+        comment = request.data.get('comment')
 
-@api_view(['DELETE'])
-@permission_classes([IsAuthenticated])
-def delete_my_review(request, review_id):
-    try:
-        review = Review.objects.get(id=review_id, user=request.user)
+        if not rating or not comment:
+            return Response({'message': 'Nota e comentário são obrigatórios.'}, status=status.HTTP_400_BAD_REQUEST)
+
+        review.rating = rating
+        review.comment = comment
+        review.save()
+
+        return Response({'message': 'Avaliação atualizada com sucesso!'})
+
+    # 3. Lógica para DELETE (copiada da view 'delete_my_review')
+    elif request.method == 'DELETE':
         review.delete()
         return Response({'message': 'Avaliação excluída com sucesso.'})
-    except Review.DoesNotExist:
-        return Response({'message': 'Avaliação não encontrada.'}, status=status.HTTP_404_NOT_FOUND)
 
+# CÓDIGO PARA ADICIONAR DE VOLTA: backend/api/views.py
 
 @api_view(['DELETE'])
 @permission_classes([IsAuthenticated])
@@ -243,8 +270,6 @@ def delete_review_admin(request, review_id):
         return Response({'message': 'Avaliação deletada com sucesso.'})
     except Review.DoesNotExist:
         return Response({'message': 'Avaliação não encontrada.'}, status=status.HTTP_404_NOT_FOUND)
-    
-# CONTINUAÇÃO DO ARQUIVO views.py - adicione após as outras views
 
 @api_view(['GET'])
 def get_reviews_by_user(request, user_id):
@@ -314,41 +339,62 @@ def get_all_reviews_admin(request):
 
 # ============= LIKE VIEWS =============
 
-@api_view(['POST'])
+# CÓDIGO ATUALIZADO PARA: backend/api/views.py
+
+@api_view(['POST', 'DELETE']) # 1. Adicionado 'DELETE'
 @permission_classes([IsAuthenticated])
 def like_review(request, review_id):
-    try:
-        review = Review.objects.get(id=review_id)
-    except Review.DoesNotExist:
-        return Response({'message': 'Avaliação não encontrada.'}, status=status.HTTP_404_NOT_FOUND)
-    
-    like, created = ReviewLike.objects.get_or_create(user=request.user, review=review)
-    
-    if not created:
-        return Response({'message': 'Você já curtiu esta avaliação.'}, status=status.HTTP_409_CONFLICT)
-    
-    return Response({'message': 'Avaliação curtida!'}, status=status.HTTP_201_CREATED)
 
+    # 2. Lógica para POST (o que já existia)
+    if request.method == 'POST':
+        try:
+            review = Review.objects.get(id=review_id)
+        except Review.DoesNotExist:
+            return Response({'message': 'Avaliação não encontrada.'}, status=status.HTTP_404_NOT_FOUND)
 
-@api_view(['DELETE'])
-@permission_classes([IsAuthenticated])
-def unlike_review(request, review_id):
-    try:
-        like = ReviewLike.objects.get(user=request.user, review_id=review_id)
-        like.delete()
-        return Response({'message': 'Avaliação descurtida.'})
-    except ReviewLike.DoesNotExist:
-        return Response({'message': 'Você não curtiu esta avaliação.'}, status=status.HTTP_404_NOT_FOUND)
+        like, created = ReviewLike.objects.get_or_create(user=request.user, review=review)
 
+        if not created:
+            return Response({'message': 'Você já curtiu esta avaliação.'}, status=status.HTTP_409_CONFLICT)
+
+        return Response({'message': 'Avaliação curtida!'}, status=status.HTTP_201_CREATED)
+
+    # 3. Lógica para DELETE (copiada da view 'unlike_review')
+    elif request.method == 'DELETE':
+        try:
+            like = ReviewLike.objects.get(user=request.user, review_id=review_id)
+            like.delete()
+            return Response({'message': 'Avaliação descurtida.'})
+        except ReviewLike.DoesNotExist:
+            return Response({'message': 'Você não curtiu esta avaliação.'}, status=status.HTTP_404_NOT_FOUND)
 
 # ============= FAVORITES VIEWS =============
 
-@api_view(['GET'])
+@api_view(['GET', 'POST']) # 1. Adicionado 'POST'
 @permission_classes([IsAuthenticated])
 def get_user_favorites(request):
-    favorites = UserFavorite.objects.filter(user=request.user).order_by('-created_at')
-    serializer = FavoriteSerializer(favorites, many=True)
-    return Response(serializer.data)
+
+    # 2. Lógica para GET (o que já existia)
+    if request.method == 'GET':
+        favorites = UserFavorite.objects.filter(user=request.user).order_by('-created_at')
+        serializer = FavoriteSerializer(favorites, many=True)
+        return Response(serializer.data)
+
+    # 3. Lógica para POST (copiada da view 'add_favorite')
+    if request.method == 'POST':
+        serializer = FavoriteCreateSerializer(data=request.data)
+        if serializer.is_valid():
+            movie_id = serializer.validated_data['movie_id']
+
+            # Verifica se já existe
+            if UserFavorite.objects.filter(user=request.user, movie_id=movie_id).exists():
+                return Response({'message': 'Este filme já está nos seus favoritos.'}, 
+                              status=status.HTTP_409_CONFLICT)
+
+            serializer.save(user=request.user)
+            return Response({'message': 'Filme adicionado aos favoritos!'}, status=status.HTTP_201_CREATED)
+
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
 
 @api_view(['GET'])
@@ -356,25 +402,6 @@ def get_user_favorites(request):
 def get_user_favorite_ids(request):
     favorite_ids = UserFavorite.objects.filter(user=request.user).values_list('movie_id', flat=True)
     return Response(list(favorite_ids))
-
-
-@api_view(['POST'])
-@permission_classes([IsAuthenticated])
-def add_favorite(request):
-    serializer = FavoriteCreateSerializer(data=request.data)
-    if serializer.is_valid():
-        movie_id = serializer.validated_data['movie_id']
-        
-        # Verifica se já existe
-        if UserFavorite.objects.filter(user=request.user, movie_id=movie_id).exists():
-            return Response({'message': 'Este filme já está nos seus favoritos.'}, 
-                          status=status.HTTP_409_CONFLICT)
-        
-        serializer.save(user=request.user)
-        return Response({'message': 'Filme adicionado aos favoritos!'}, status=status.HTTP_201_CREATED)
-    
-    return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
-
 
 @api_view(['DELETE'])
 @permission_classes([IsAuthenticated])

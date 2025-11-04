@@ -372,12 +372,16 @@ function updateReviewsPagination(currentPage, totalPages) {
         e.preventDefault();
         const rating = parseFloat(ratingValueInput.value);
         const comment = document.getElementById('text').value.trim();
+        if (isNaN(rating) || rating === 0 || !comment) {
+            alert('Selecione uma nota e escreva sua resenha.');
+            return; // Impede o envio do formulário se a validação falhar
+        }
         if (rating === 0 || !comment) alert('Selecione uma nota e escreva sua resenha.');
         try {
-            const response = await fetch(`${API_BASE_URL}/reviews`, {
+            const response = await fetch(`${API_BASE_URL}/reviews/`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json', 'x-auth-token': token },
-                body: JSON.stringify({ rating, comment, movieId: movieId, movieTitle: currentMovieData?.title || 'Título desconhecido' })
+                body: JSON.stringify({ rating, comment, movie_id: movieId, movie_title: currentMovieData?.title || 'Título desconhecido' })
             });
             const data = await response.json();
             if (!response.ok) throw new Error(data.message);
@@ -393,7 +397,7 @@ function updateReviewsPagination(currentPage, totalPages) {
     async function deleteReview(reviewId, isAdminDelete) {
         const confirmationText = isAdminDelete ? "ADMIN: Tem certeza que deseja excluir esta avaliação?" : "Tem certeza que deseja excluir sua avaliação?";
         if (!confirm(confirmationText)) return;
-        const url = isAdminDelete ? `${API_BASE_URL}/reviews/${reviewId}` : `${API_BASE_URL}/reviews/me/${reviewId}`;
+        const url = isAdminDelete ? `${API_BASE_URL}/reviews/admin/${reviewId}` : `${API_BASE_URL}/reviews/me/${reviewId}`;
         try {
             const response = await fetch(url, {
                 method: 'DELETE',
