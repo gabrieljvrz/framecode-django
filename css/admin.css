@@ -1,0 +1,276 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI' , sans-serif;
+}
+
+body {
+    background-color: #000; 
+    color: #e5e5e5;
+}
+
+.header {
+    background-color: #000;
+}
+
+.header img {
+    width: 40px;
+    height: 40px;
+}
+
+.admin-page h1 { 
+    text-align: center; 
+    margin-bottom: 2rem; 
+}
+
+.stats-section { 
+    display: flex; 
+    gap: 1rem; 
+    justify-content: center; 
+    margin-bottom: 3rem; 
+}
+
+.stat-card { 
+    background-color: #1f1f1f; 
+    padding: 1.5rem; 
+    border-radius: 8px; 
+    text-align: center; 
+}
+
+.stat-card h2 { 
+    font-size: 1.2rem; 
+    margin-bottom: 0.5rem; 
+    color: #aaa; 
+}
+
+.stat-card p { 
+    font-size: 2rem; 
+    font-weight: bold; 
+    color: #e50914; 
+}
+
+.management-section { 
+    margin-bottom: 3rem; 
+}
+
+.management-section h2 { 
+    margin-bottom: 1rem; 
+    border-bottom: 1px solid #333; 
+    padding-bottom: 0.5rem; 
+}
+
+.table-container { 
+    overflow-x: auto; 
+}
+
+table { 
+    width: 100%; 
+    border-collapse: collapse; 
+}
+
+th, td { 
+    padding: 12px 15px; 
+    border-bottom: 1px solid #333; 
+    text-align: left; 
+}
+
+th { 
+    background-color: #1a1a1a; 
+}
+
+.reviews-list { 
+    list-style: none;
+    padding: 0; 
+}
+
+.admin-review-item { 
+    background-color: #1f1f1f; 
+    padding: 1rem; 
+    border-radius: 8px; 
+    margin-bottom: 1rem; 
+}
+
+.admin-review-item header { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+}
+
+.admin-review-item .meta { 
+    font-size: 0.9rem; 
+    color: #888; 
+}
+
+.admin-review-item button { 
+    background-color: #dc060d;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+    font-weight: normal;
+}
+
+.admin-review-item button:hover {
+    transform:scale(1.05);
+    transition: 0.25s;
+}
+
+.search-form {
+  display: flex;
+  background-color: #000;
+  margin-bottom: 1rem;
+  width: 100%; 
+}
+
+.search-form input {
+  flex-grow: 1;
+  padding: 12px; 
+  background-color: #333;
+  border: 1px solid #555;
+  color: #fff;
+  border-radius: 4px 0 0 4px;
+  font-family: inherit; 
+  font-size: 1rem;     
+  border-right: none;   
+}
+
+.search-form input:focus {
+  outline: none;
+}
+
+.search-form button {
+  padding: 12px 20px; 
+  border: none;
+  background-color: #e50914;
+  color: #fff;
+  cursor: pointer;
+  border-radius: 0 4px 4px 0;
+  font-family: inherit; 
+  font-size: 1rem;      
+  font-weight: bold;
+}
+
+.pagination-controls { 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    gap: 1rem; 
+    margin-top: 1.5rem; 
+}
+
+.pagination-controls button { 
+    background-color: #333; 
+    color: #fff; 
+    border: 1px 
+    solid #555; 
+    padding: 8px 12px; 
+    border-radius: 4px; 
+    cursor: pointer; 
+}
+
+.pagination-controls button:disabled { 
+    background-color: #1f1f1f; 
+    color: #555; 
+    cursor: not-allowed; 
+}
+
+.pagination-controls span { 
+    font-weight: bold; 
+}
+
+input #reviewSearchInput {
+    width: 773.5px;
+}
+
+#userSearchForm button {
+    width: 200px;
+    border-radius: 4px;
+}
+
+#userSearchForm input {
+    width: 1173px;
+    border-radius: 4px;
+}
+
+#userSearchForm{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#reviewSearchForm button {
+    width: 200px;
+    border-radius: 4px;
+}
+
+#reviewSearchForm input {
+    width: 1173px;
+    border-radius: 4px;
+}
+
+#reviewSearchForm{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (max-width: 768px) {
+    body .header {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 1rem;
+        height: 60px;
+    }
+
+    body .header .logo,
+    body .header .header-actions {
+        width: auto;
+        margin: 0;
+    }
+
+    body .header .logo img {
+        width: 140px;
+        height: auto;
+    }
+
+    body .header .header-actions img {
+        width: 40px;
+        height: 40px;
+    }
+    #userSearchForm, #reviewSearchForm {
+        justify-content: normal;
+    }
+    .search-form {
+        flex-direction: column;
+        gap: 10px;
+    }
+    #userSearchForm input, #reviewSearchForm input {
+        max-width: 373px;
+        width: 100%;
+        border-radius: 4px;
+        border-right: 1px solid #555;
+    }
+    #userSearchForm button, #reviewSearchForm button {
+        max-width: 373px;
+        width: 100%;
+        border-radius: 4px;
+    }
+}
+
+.management-section h2 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.admin-review-item p {
+    padding-top: 0.5rem; 
+    overflow-wrap: break-word;
+    word-break: break-word;
+}

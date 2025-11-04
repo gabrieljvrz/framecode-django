@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Perfil | FrameCode</title>
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/profile.css">
+  <link rel="stylesheet" href="css/stars.css">
+  <link rel="stylesheet" href="css/modal.css">
+</head>
+<body>
+  <header class="header">
+    <div class="logo">
+      <a href="index.html">
+        <img src="assets/framecodeLogo.png" alt="FrameCode Logo">
+      </a>
+    </div>
+    <div class="header-actions">
+      <a href="profile.html" id="myProfileIcon" class="profile-icon" style="display: none;">
+        <img src="assets/user icon.png" alt="Meu Perfil">
+      </a>
+
+      <a href="admin.html" id="adminBtn" class="admin-btn" style="display: none;">Painel Admin</a>
+      <button id="logoutBtn" class="logout-btn">Sair</button>
+    </div>
+  </header>
+
+  <main class="container profile-page">
+    <section class="user-info">
+      <div class="avatar">
+        <img src="assets/user icon.png" alt="Avatar do usuário">
+        <button id="changeAvatarBtn" title="Trocar foto">📷</button>
+      </div>
+
+      <div class="user-data">
+        <div id="viewMode">
+          <h3 id="displayName"></h3>
+          <button id="editProfileBtn"> Editar</button>
+          <button id="backProfileBtn" class="btn hidden">Voltar</button>
+        </div>
+
+        <form id="editMode" style="display: none;">
+          <div class="editable-field">
+            <label for="editName">Nome:</label>
+            <input type="text" id="editName" value="" disabled />
+          </div>
+
+          <div class="editable-field">
+            <label for="editEmail">E-mail:</label>
+            <input type="email" id="editEmail" value="" disabled />
+          </div>
+
+          <div class="editable-field">
+            <label for="editPassword">Senha:</label>
+            <input type="password" id="editPassword" placeholder="Nova senha (opcional)" disabled />
+          </div>
+
+          <button type="submit" id="saveProfileBtn">💾 Salvar</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="recent-activities">
+      <h3>Atividades Recentes:</h3>
+      <h4 id="no-recent-activities">Nenhuma atividade recente.</h4>
+      <div class="activities-grid" id="recentActivities"></div>
+    </section>
+
+    <section class="favorites-section">
+      <h3>Filmes Favoritos:</h3>
+      <div class="carousel-container">
+          <button id="favPrevBtn" class="carousel-btn prev" title="Anterior">
+              <img src="assets/left-arrow.png" alt="Seta para a esquerda">
+          </button>
+          <div id="favoritesGrid" class="activities-grid">
+              </div>
+          <button id="favNextBtn" class="carousel-btn next" title="Próximo">
+              <img src="assets/right-arrow.png" alt="Seta para a direita">
+          </button>
+      </div>
+      <p id="no-favorites" style="display: none; text-align: center; margin-top: 1rem;">Você ainda não favoritou nenhum filme.</p>
+    </section>
+
+    <section class="my-reviews">
+      <h3>Avaliações:</h3>
+      <hr>
+      <ul class="reviews-list" id="myReviews"></ul>
+      <div id="myReviewsPagination" class="pagination">
+        <button id="myReviewsPrevBtn" style="display: none;"><img src="assets/left-arrow.png"> Anterior</button>
+        <span id="myReviewsPageInfo"></span>
+        <button id="myReviewsNextBtn" style="display: none;"> Próximo <img src="assets/right-arrow.png"></button>
+      </div>
+    </section>
+  </main>
+
+  <input type="file" id="avatarInput" accept="image/*" style="display: none;">
+
+    <div id="editReviewModal" class="modal-overlay">
+    <div class="modal-content">
+      <header class="modal-header">
+        <h2>Editar Avaliação</h2>
+        <button id="closeModalBtn" class="close-modal-btn">&times;</button>
+      </header>
+      <div class="modal-body">
+        <div id="modalStarRater" class="new-star-rating">
+          </div>
+        <input type="hidden" id="modalRatingValue" value="0">
+        <textarea id="modalCommentText" placeholder="Edite a sua resenha..."></textarea>
+        <button id="modalSaveBtn" class="modal-save-button">Salvar Alterações</button>
+      </div>
+    </div>
+  </div>
+  
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

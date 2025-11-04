@@ -1,0 +1,723 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI' , sans-serif;
+}
+
+.profile-page {
+  padding: 2rem 1rem;
+  max-width: 1000px;
+  margin: auto;
+  color: #fff;
+  background-color: #000;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.user-info .avatar {
+  position: relative;
+}
+
+.user-info .avatar img {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  border: 3px solid #e50914;
+}
+
+.user-info .avatar button {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background: #e50914;
+  border: none;
+  border-radius: 50%;
+  padding: 0.3rem;
+  cursor: pointer;
+}
+
+.user-data h2 {
+  font-size: 1.8rem;
+  display: inline-block;
+  margin-right: 0.5rem;
+}
+
+.user-data button {
+  background: transparent;
+  border: none;
+  color: #ccc;
+  cursor: pointer;
+}
+
+.user-data p {
+  margin: 0.5rem 0;
+  font-size: 1rem;
+  opacity: 0.8;
+}
+
+#editProfileBtn {
+  background-color: #dc060d;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.3s ease;
+}
+
+#editProfileBtn:hover{
+   background-color: #dc060d;
+   color: white;
+}
+
+#backProfileBtn{
+  background-color: #dc060d;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.3s ease;
+}
+
+#backProfileBtn:hover{
+  background-color: #dc060d;
+   color: white;
+}
+
+#viewMode h2 {
+  margin: 0;
+  font-size: 1.8rem;
+  color: #fff;
+}
+
+#viewMode button {
+  background: none;
+  border: none;
+  color: #e50914;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-top: 0.5rem;
+}
+
+.editable-field {
+  margin-bottom: 1.2rem;
+  width: 350px;
+}
+
+.editable-field label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 0.3rem;
+  font-size: 1rem;
+  color: #eee;
+}
+
+.editable-field input {
+  width: 100%;
+  padding: 0.6rem;
+  border: none;
+  border-radius: 4px;
+  box-sizing: border-box;
+  background-color: #1a1a1a;
+  color: #fff;
+  font-size: 1rem;
+}
+
+.editable-field input:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(229, 9, 20, 0.4);
+}
+
+#saveProfileBtn {
+  background-color: #dc060d;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.3s ease;
+}
+
+#saveProfileBtn:hover {
+  background-color: #b30000;
+}
+
+@media (max-width: 768px) {
+  #editProfileBtn{
+    margin-left: -0.8rem;
+  }
+
+  .header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  flex-wrap: nowrap;
+  padding: 0 12px;
+  box-shadow: none;
+  height: 60px;
+  }
+
+  .profile-icon img {
+    width: 42px;
+    height: 42px;
+    margin-right: 0;
+  }
+
+  .logo {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  }
+
+  .logo img {
+    width: 120px;
+    height: auto;
+    max-width: 100%;
+    display: block;
+  } 
+
+  .recent-activities h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    text-align: center;
+  }
+
+  .recent-activities .activities-grid {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 120px; 
+    gap: 0.8rem; 
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 0.5rem 1rem;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .recent-activities .activities-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .recent-activities .activity-card {
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  .activity-card img {
+      height: 150px; 
+  }
+
+  .activity-card img:hover {
+    transform: scale(1.05);
+  }
+
+
+  #no-recent-activities {
+    display: none;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .review-item header strong {
+    display: block;
+    width: 100%;
+    padding-right: 40px;
+  }
+
+  .review-movie-title {
+    font-size: 0.95rem;
+    font-weight: bold;
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+
+  .review-item .review-content {
+    display: flex;
+    flex-direction: column;
+    min-width: 0; 
+    overflow: hidden;
+  }
+
+  .review-item header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .meta-and-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 1rem;
+    width: 100%;
+  }
+
+  .like-section {
+    position: absolute;
+    top: 0.75rem;
+    right: 1rem;
+    z-index: 10; 
+  }
+  
+  .like-btn {
+    font-size: 1.8rem;
+  }
+
+  .reviews-list .review-item {
+    position: relative;
+    padding-top: 2.5rem;
+  }
+
+  .review-item .review-poster {
+    width: 90px;
+    flex-shrink: 0;
+    min-height: 135px;
+    object-fit: cover;
+    background: #2a2a2a;
+    color: transparent;
+    font-size: 0; 
+  }
+
+  .meta {
+    font-size: 0.95rem;
+  }
+
+  .review-content p {
+    font-size: 0.9rem;
+  }
+
+  .user-info {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    text-align: center;
+  }
+
+  .user-info .avatar img {
+    width: 80px; 
+    height: 80px;
+  }
+
+  .editable-field {
+    width: 315px;
+    margin-bottom: 1rem;
+  }
+
+  .editable-field input {
+    width: 100%;
+    padding: 0.5rem;
+    font-size: 0.9rem;
+  }
+
+  #editMode {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centraliza os campos */
+  }
+
+  #saveProfileBtn {
+    width: 315px;
+    padding: 0.6rem;
+    margin-top: 0.5rem;
+  }
+
+  #displayName {
+    font-size: 1.4rem; /* Diminui o tamanho do nome */
+    text-align: center;
+  }
+
+  #viewMode {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  #backProfileBtn {
+    margin-top: 0.5rem;
+  }
+}
+
+.recent-activities h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  display: flex;
+  justify-content: center;
+}
+
+.activities-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 1rem;
+}
+
+.activities-grid .activity-card {
+  display: flex; 
+  flex-direction: column; 
+  align-items: center; 
+  gap: 0.5rem; 
+}
+
+.activity-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 6px;
+  transition: transform 0.2s;
+}
+
+.activity-card img:hover {
+  transform: scale(1.05);
+}
+
+.activity-card .stars {
+  margin-top: 0.4rem;
+  color: gold;
+  font-size: 1rem;
+  background: none;
+}
+
+.my-reviews h3 {
+  font-size: 1.5rem;
+  margin: 2rem 0 0.5rem;
+  display: flex;
+  justify-content: center;
+}
+
+.my-reviews button {
+  border: none;
+  background: none;
+  color: white;
+  cursor: pointer;
+}
+
+.my-reviews hr {
+  border: none;
+  border-top: 1px solid #333;
+  margin-bottom: 1.5rem;
+}
+
+.reviews-list .review-item {
+  background-color: #1a1a1a;
+  color: #e5e5e5;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.reviews-list .review-item header .meta {
+  color: #fff;
+  font-weight: bold;
+}
+
+.reviews-list .review-item button {
+  margin-left: 0.5rem;
+}
+
+.reviews-list .review-item {
+  background-color: #1a1a1a;
+  color: #e5e5e5;
+  border-radius: 8px;
+  padding: 1rem;
+  display: flex; 
+  gap: 1rem;      
+  margin-bottom: 1rem;
+}
+
+.review-item .review-poster {
+  width: 80px;
+  height: auto;
+  border-radius: 5px;
+  align-self: flex-start; 
+}
+
+.review-item .review-content {
+  flex: 1; 
+}
+
+.review-item header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.meta-and-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.review-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.review-actions button {
+  font-weight: bold;
+  background: none;
+  border: none;
+  color: #e5e5e5;
+  cursor: pointer;
+  font-size: 0.9rem;
+  padding: 0;
+  transition: text-decoration 0.2s;
+}
+
+.reviews-list {
+  list-style-type: none; 
+  padding: 0;            
+}
+
+#no-reviews-h4 {
+  display: flex;
+  justify-content: center;
+  text-align: center;
+}
+
+#no-recent-activities {
+  display: none;
+  justify-content: center;
+  text-align: center;
+}
+
+.header-actions {
+  margin-right: 1rem; 
+}
+
+.review-actions button:hover {
+  color: #e50914;
+  text-decoration: underline;
+  transition: 0.35s;
+}
+
+.logout-btn {
+  background-color: #e50914; 
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 5px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.logout-btn:hover {
+  background-color: #b30000; 
+}
+
+.review-content a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.review-content a:hover {
+  color: #e50914;
+  text-decoration: underline;
+  transition: 0.35s;
+}
+
+.review-poster:hover {
+  transform: scale(1.05);
+  transition: 0.35s;
+}
+
+.admin-btn {
+  background-color: #333333;
+  color: #fff;
+  border: 1px solid #555;
+  padding: 8px 16px;
+  border-radius: 5px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.admin-btn:hover {
+  background-color: #444;
+}
+
+.like-section {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  color: #ccc;
+}
+
+.like-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  font-size: 1.5rem; 
+  color: #888; 
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.like-btn.liked {
+  color: #e50914; 
+  transform: scale(1.1);
+}
+
+.like-btn:disabled {
+    cursor: not-allowed;
+    color: #444;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center; 
+    margin-top: 25px;
+    gap: 10px; 
+}
+
+.pagination button {
+    display: flex;
+    align-items: center; 
+    gap: 8px; 
+    padding: 8px 16px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.pagination button img {
+    width: 12px;
+    height: 12px;
+}
+
+.pagination span {
+    font-weight: bold;
+}
+
+#editMode {
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hidden {
+  opacity: 0;
+  transform: translateY(-20px);
+  pointer-events: none; 
+  max-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  margin-top: 0;
+  margin-bottom: 0;
+  overflow: hidden;
+  border: none;
+}
+
+.review-content p {
+    overflow-wrap: break-word;
+    word-break: break-word;
+}
+
+.favorites-section {
+    margin-top: 3rem;
+}
+
+.favorites-section h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.carousel-container {
+    position: relative; 
+}
+
+#favoritesGrid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 1rem;
+    overflow: hidden;
+}
+
+.carousel-btn {
+    background-color: rgba(26, 26, 26, 0.8);
+    border: 1px solid #444;
+    color: #fff;
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: background-color 0.2s ease;
+}
+
+.carousel-btn:hover {
+    background-color: #e50914;
+    border-color: #e50914;
+}
+
+.carousel-btn.prev {
+    left: -20px;
+}
+
+.carousel-btn.next {
+    right: -20px;
+}
+
+.carousel-btn img {
+    width: 16px;
+    height: 16px;
+}
+
+
+@media (max-width: 768px) {
+    .carousel-btn {
+        display: none;
+    }
+
+    #favoritesGrid {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: 120px; 
+        grid-template-columns: unset; 
+        gap: 0.8rem;
+        overflow-x: auto; 
+        scroll-snap-type: x mandatory;
+        padding: 0.5rem 1rem; 
+    }
+
+    #favoritesGrid {
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+    #favoritesGrid::-webkit-scrollbar {
+        display: none;
+    }
+}
