@@ -32,33 +32,11 @@ Este projeto foi construído com as seguintes tecnologias:
 - **API do TMDb**: Para busca e listagem de informações sobre os filmes.
 
 #### **Backend**
-- **Node.js**: Ambiente de execução para o servidor.
-- **Express.js**: Framework para a construção da API RESTful.
-- **MySQL**: Banco de dados relacional para armazenamento de dados.
+- **Python**: Ambiente de execução para o servidor.
+- **Django**: Framework para a construção da API RESTful.
+- **SQLite**: Banco de dados relacional para armazenamento de dados.
 - **jsonwebtoken (JWT)**: Para geração de tokens de autenticação.
 - **bcryptjs**: Para criptografia de senhas.
 - **CORS**: Para permitir requisições de diferentes origens.
 - **.env**: Para gerenciamento de variáveis de ambiente.
 - **Multer**: Middleware para upload de arquivos (utilizado para os avatares dos usuários).
-
-## 🚀 Deploy
-
-O deploy desta aplicação foi distribuído em três serviços de nuvem diferentes, seguindo uma arquitetura moderna e desacoplada:
-
-- **Frontend:** O deploy do cliente (HTML, CSS, JS) foi realizado na **[Netlify](https://www.netlify.com/)**. A Netlify é responsável por servir os arquivos estáticos de forma rápida e eficiente para os usuários finais.
-
-- **Backend:** A API REST (Node.js/Express) foi hospedada no **[Render](https://render.com/)**. O Render gerencia o servidor da aplicação, processando as requisições, aplicando a lógica de negócio e se comunicando com o banco de dados.
-
-- **Banco de Dados:** O banco de dados MySQL foi provisionado através do **[Railway](https://railway.app/)**. O Railway oferece um serviço gerenciado para o banco de dados, garantindo que ele esteja sempre disponível e seguro para ser acessado pelo backend.
-
-Essa arquitetura permite que cada parte da aplicação (frontend, backend, banco de dados) seja escalada e mantida de forma independente.
-
-- URL do Frontend: https://framecode.netlify.app
-
-## 👨‍💻 Autores
-
-- **Gabriel Jerônimo** ([@gabrieljvrz](https://github.com/gabrieljvrz))
-- **Hian Vinicius** ([@HIANV](https://github.com/HIANV))
-- **Maverick Martins** ([@M4vericksm](https://github.com/M4vericksm))
-
-Desenvolvedores em formação, apaixonados por desenvolvimento WEB.
