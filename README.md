@@ -32,11 +32,11 @@ Este projeto foi construído com as seguintes tecnologias:
 - **API do TMDb**: Para busca e listagem de informações sobre os filmes.
 
 #### **Backend**
-- **Python**: Ambiente de execução para o servidor.
-- **Django**: Framework para a construção da API RESTful.
-- **SQLite**: Banco de dados relacional para armazenamento de dados.
-- **jsonwebtoken (JWT)**: Para geração de tokens de autenticação.
-- **bcryptjs**: Para criptografia de senhas.
-- **CORS**: Para permitir requisições de diferentes origens.
-- **.env**: Para gerenciamento de variáveis de ambiente.
-- **Multer**: Middleware para upload de arquivos (utilizado para os avatares dos usuários).
+- **Python**: Linguagem de programação
+- **Django**: Framework web full-stack
+- **Django REST Framework**: Para construção da API RESTful
+- **SQLite**: Banco de dados relacional para armazenamento de dados
+- **djangorestframework-simplejwt**: Para geração e validação de tokens JWT
+- **Django Password Hashing**: Sistema nativo de criptografia de senhas
+- **django-cors-headers**: Para permitir requisições de diferentes origens (CORS)
+- **Django File Uploads**: Sistema nativo para upload de arquivos (foto de perfil dos usuários)
